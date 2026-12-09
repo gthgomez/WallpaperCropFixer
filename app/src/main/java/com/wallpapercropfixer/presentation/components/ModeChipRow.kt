@@ -3,6 +3,7 @@ package com.wallpapercropfixer.presentation.components
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.FilterChip
@@ -37,6 +38,7 @@ fun ModeChipRow(
                 enabled = enabled,
                 modifier = Modifier
                     .padding(vertical = 4.dp)
+                    .heightIn(min = 48.dp)
                     .semantics { contentDescription = a11y }
             )
         }
