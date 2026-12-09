@@ -267,7 +267,37 @@ internal fun EditorContent(
                     isCleanPreview = isCleanPreview
                 )
 
-                if (!isCleanPreview) {
+                if (state.sourceImageMeta == null && state.imageUri != null) {
+                    Spacer(Modifier.height(20.dp))
+                    Card(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp),
+                        shape = MaterialTheme.shapes.large,
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
+                        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(20.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(
+                                text = stringResource(R.string.error_load_image),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onErrorContainer,
+                                textAlign = TextAlign.Center
+                            )
+                            Spacer(Modifier.height(12.dp))
+                            Button(
+                                onClick = callbacks.onBack,
+                                modifier = Modifier.heightIn(min = 48.dp)
+                            ) {
+                                Text(stringResource(R.string.editor_choose_another_photo))
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(24.dp))
+                } else if (!isCleanPreview) {
                     StatusRow(state, callbacks)
 
                     state.deviceProfile?.let { profile ->
